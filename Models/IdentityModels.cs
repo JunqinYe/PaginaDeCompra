@@ -29,5 +29,7 @@ namespace PaginaDeCompra.Models
         {
             return new ApplicationDbContext();
         }
+        public DbSet<Producto> Productos { get; set; }
+        public DbSet<Pedido> Pedidos { get; set; }
     }
 }

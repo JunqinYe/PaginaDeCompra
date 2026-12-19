@@ -1,0 +1,57 @@
+﻿@model IEnumerable<PaginaDeCompra.Models.Pedido>
+
+@{
+    ViewBag.Title = "Mis pedidos";
+}
+
+<div class="container mt-4">
+
+    <h2>Mis pedidos</h2>
+
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Todavía no has realizado ningún pedido.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>Número de pedido</th>
+                    <th>Fecha</th>
+                    <th>Importe</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var pedido in Model)
+                {
+                    <tr>
+                        <td>@pedido.Id</td>
+                        <td>@pedido.FechaPedido</td>
+                        <td>@pedido.Importe.ToString("C")</td>
+                        <td>@pedido.Estado</td>
+                        <td>
+                            @Html.ActionLink(
+                                     "Ver detalles",
+                                     "DetallesDelPedido",
+                                     "Pedidos",
+                                     new { id = pedido.Id },
+                                     new { @class = "btn btn-primary btn-sm" }
+                                 )
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    }
+
+</div>

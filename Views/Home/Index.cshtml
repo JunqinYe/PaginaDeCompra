@@ -1,33 +1,184 @@
-﻿@{
-    ViewBag.Title = "Home Page";
+﻿
+@{
+    ViewBag.Title = "Inicio";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
+<style>
+    .home-hero {
+        background: linear-gradient(120deg, #172554, #2563eb);
+        color: white;
+        padding: 90px 35px;
+        border-radius: 15px;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+        .home-hero h1 {
+            font-size: 46px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .home-hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+    .btn-home {
+        background: white;
+        color: #1d4ed8;
+        padding: 13px 30px;
+        border-radius: 7px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-home:hover {
+            background: #e5e7eb;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+    .home-section {
+        padding: 55px 10px;
+        text-align: center;
+    }
+
+    .feature-card {
+        background: #f8fafc;
+        padding: 30px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        min-height: 180px;
+    }
+
+        .feature-card h3 {
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+    .feature-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .home-register {
+        background: #eff6ff;
+        padding: 45px 20px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .home-register h2 {
+            font-weight: bold;
+            color: #172554;
+        }
+
+    @@media (max-width: 600px) {
+        .home-hero h1 {
+            font-size: 32px;
+        }
+
+        .home-hero {
+            padding: 55px 20px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <!-- PRESENTACIÓN -->
+    <section class="home-hero">
+        <h1>Bienvenido a nuestra tienda</h1>
+
+        <p>
+            Descubre nuestros productos y encuentra
+            todo lo que necesitas en un solo lugar.
+        </p>
+
+        @Html.ActionLink(
+                 "Explorar productos",
+                 "Index",
+                 "Productoes",
+                 null,
+                 new { @class = "btn-home" }
+             )
     </section>
 
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
-    </div>
-</main>
+    <!-- VENTAJAS -->
+    <section class="home-section">
+        <h2>¿Por qué comprar con nosotros?</h2>
+
+        <p>Queremos ofrecerte una experiencia de compra sencilla y segura.</p>
+
+        <div class="row" style="margin-top: 35px;">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🛍️</div>
+                    <h3>Gran variedad</h3>
+                    <p>Explora nuestro catálogo y descubre todos nuestros productos.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Compra segura</h3>
+                    <p>Accede con tu cuenta y gestiona tus pedidos fácilmente.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Seguimiento de pedidos</h3>
+                    <p>Consulta tus pedidos y comprueba su estado.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REGISTRO -->
+    <section class="home-register">
+        <h2>¡Empieza a comprar hoy!</h2>
+
+        <p>
+            Regístrate para disfrutar de nuestra tienda
+            y gestionar tus compras.
+        </p>
+
+        @if (Request.IsAuthenticated)
+        {
+            @Html.ActionLink(
+                     "Ver mis pedidos",
+                     "MisPedido",
+                     "Pedidos",
+                     null,
+                     new { @class = "btn btn-primary btn-lg" }
+                 )
+        }
+        else
+        {
+            @Html.ActionLink(
+                     "Crear una cuenta",
+                     "Register",
+                     "Account",
+                     null,
+                     new { @class = "btn btn-primary btn-lg" }
+                 )
+
+            @Html.ActionLink(
+                     "Iniciar sesión",
+                     "Login",
+                     "Account",
+                     null,
+                     new { @class = "btn btn-default btn-lg" }
+                 )
+        }
+    </section>
+
+</div>
